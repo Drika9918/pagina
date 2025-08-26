@@ -1,0 +1,59 @@
+:root {
+    --red-50: #ffe5e5;
+    --red-100: #fca5a5;
+    --yellow: #fbff00;
+    --red-300: #ef4444;
+    --red-400: #dc2626;
+    --red-500: #b91c1c;
+    --red-600: #991b1b;
+    --red-dark: #7f1d1d;
+    --red-800: #7b0000;
+    /* Brancos */
+    --white: #ffffff;
+    --white-soft: #f9fafb;
+    --white-warm: #fefefe;
+
+    /* Pretos */
+    --black: #000000;
+    --black-soft: #111111;
+    --black-warm: #1a1a1a;
+
+
+
+    /* Cinzas */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+
+}
+
+body.light-theme {
+    background: linear-gradient(105deg, #9e0303 3%, #580c0c 5%, #380606 56%);
+}
+body.light-theme .footer {
+    background-color: var(--black-soft);
+    border-top: 3px solid var(--red-500);
+}
+
+body.light-theme .footer-name h1 {
+    color: var(--red-500);
+}
+
+body.light-theme .footer p {
+    color: var(--white-soft);
+}
+
+body.light-theme .footer a {
+    color: var(--white-soft);
+}
+
+body.light-theme .footer a:hover {
+    color: var(--red-400);
+}

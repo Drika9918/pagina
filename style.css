@@ -1,0 +1,2106 @@
+@import url('https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400&display=swap');
+
+/* CSS corrigido e integrado */
+*,
+*:before,
+*:after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red-50: #ffe5e5;
+    --red-100: #fca5a5;
+    --yellow: #fbff00;
+    --red-300: #ef4444;
+    --red-400: #dc2626;
+    --red-500: #b91c1c;
+    --red-600: #991b1b;
+    --red-dark: #7f1d1d;
+    --red-800: #7b0000;
+    /* Brancos */
+    --white: #ffffff;
+    --white-soft: #f9fafb;
+    --white-warm: #fefefe;
+
+    /* Pretos */
+    --black: #000000;
+    --black-soft: #111111;
+    --black-warm: #1a1a1a;
+
+
+
+    /* Cinzas */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(105deg, var(--black-soft) 3%, var(--black-soft) 5%, var(--black-soft) 56%);
+    color: var(--white);
+    font-family: "manrope", sans-serif;
+
+}
+
+/* ===== MODO CLARO ===== */
+body.light-theme {
+    background: linear-gradient(105deg, var(--gray-50) 5%, var(--gray-500) 7%, var(--gray-50) 56%);
+    color: var(--red-600);
+}
+
+#body.light-theme {
+    background-color: #7b0000;
+}
+
+body.light-theme .header {
+    background-color: transparent;
+    color: var(--black-soft);
+}
+body.light-theme .navbar{
+    background-color: var(--black-warm);
+}
+body.light-theme .navbar a {
+    color: var(--black);
+}
+
+body.light-theme .navbar a:hover {
+    color: var(--red-800);
+}
+
+body.light-theme .navbar a.active {
+    color: var(--red-800);
+}
+
+body.light-theme .navbar a.active::after {
+    background: var(--red-600);
+}
+
+body.light-theme .conatiner {
+    border-bottom: 2px solid var(--red-800);
+    padding-bottom: 17%;
+}
+
+body.light-theme .professor {
+    border-bottom: 2px solid var(--red-800);
+    padding-bottom: 17%;
+}
+
+
+body.light-theme .footer {
+    background-color: var(--black-warm);
+    border-top: 5px solid var(--red-800);
+}
+
+body.light-theme .footer-name h1 {
+    color: var(--red-800);
+}
+
+body.light-theme .footer p {
+    color: var(--red-600);
+}
+
+body.light-theme .footer a {
+    color: var(--white-soft);
+}
+
+body.light-theme .footer a:hover {
+    color: var(--red-400);
+}
+
+/* barra de rolamento lateral */
+::-webkit-scrollbar {
+    width: 5px;
+
+}
+
+/* fundo da barra de rolamento lateral */
+::-webkit-scrollbar-track {
+    background-color: var(--black-soft);
+    transition: background-color .4s;
+}
+
+/* a parte dentro da barra de rolamento lateral */
+::-webkit-scrollbar-thumb {
+    background-color: var(--red-dark);
+    transition: background-color .4s;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--white);
+    transition: background-color .4s;
+}
+/* ===== MENU HAMBÚRGUER ===== */
+.nav {
+    max-width: 1280px;
+    height: 70px;
+    margin-inline: auto;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+
+.hamburger {
+    display: none;
+    border: none;
+    background: none;
+    border-top: 3px solid #fff;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.hamburger::after,
+.hamburger::before {
+    content: " ";
+    display: block;
+    
+    width: 30px;
+    height: 3px;
+    background: #fff;
+    margin-top: 5px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+
+.navbar a {
+    font-size: 18px;
+    color: #d4cfcf;
+    padding-block: 16px;
+}
+
+/* quando ativo */
+.navbar.active {
+    right: 0;
+}
+
+/* Estilização dos links */
+.navbar li a {
+    display: block;
+    padding: 10px 15px;
+    color: #eee4e4;
+    /* Cor do texto (branco) */
+    text-decoration: none;
+    font-family: play;
+    /* Fonte do seu código */
+    font-size: 1.3rem;
+    position: relative;
+}
+
+/* Efeito ao passar o mouse em um link */
+.navbar li a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: 0px;
+    background-color: var(--red-800);
+    transition: width 0.4s ease-in-out;
+    /* Uma cor mais discreta */
+}
+
+.navbar li a:hover::after {
+    width: 99%;
+
+}
+
+.navbar li a:hover {
+    color: rgba(99, 5, 5, 0.801);
+}
+
+.navbar li {
+    list-style: none;
+}
+/* minha barra de cima */
+.navbar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    background-color: transparent;
+    opacity: 0;
+    justify-content: center;
+    transition: opacity 0.5s ease-in-out;
+    position: absolute;
+    /* Posição fixa no topo */
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+}
+
+/* Mostra o menu quando o mouse passa sobre a área */
+.header:hover .navbar {
+    opacity: 1;
+    /* Torna a lista visível */
+}
+/*
+Ajuste para a cor de fundo do seu header,
+se tiver uma. Se o header for transparente,
+os links ficarão visíveis por cima do conteúdo.
+*/
+.header {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    height: 60px;
+    padding-inline: 16px;
+}
+
+/* slide inicio*/
+.slideshow {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+    overflow: hidden;
+    transform-origin: center;
+
+}
+
+.slide.active {
+    visibility: visible;
+}
+
+.slide__img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    object-fit: cover;
+    background-position: center;
+    will-change: transform;
+    transform-origin: center;
+    position: relative;
+    z-index: 999;
+    border-bottom: 4px solid rgb(146, 7, 7);
+
+}
+
+.slide__img::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 50%);
+}
+
+.slide__logo,
+.slide__personagem {
+    position: absolute;
+    z-index: 999;
+}
+
+.slide__logo {
+    top: 60%;
+    left: 9rem;
+    transform: translateY(-50%);
+    max-width: 20%;
+}
+
+.slide__logo img {
+    width: 100%;
+    height: auto;
+    width: 150%;
+}
+
+.slide__personagem {
+    bottom: 0px;
+    right: 9rem;
+
+}
+
+.slide__personagem img {
+    width: 100%;
+    height: auto;
+    width: 140%;
+}
+
+.slide-counter {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    z-index: 10;
+}
+
+.counter-container {
+    position: relative;
+    min-width: 2rem;
+    height: 1.2rem;
+    overflow: hidden;
+    text-align: right;
+}
+
+.counter-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: right;
+}
+
+.counter-number {
+    height: 1.2rem;
+    display: block;
+}
+
+.counter-separator {
+    width: 40px;
+    height: 1px;
+    background-color: #fff;
+    margin: 0 1rem;
+}
+
+.counter-total {
+    min-width: 2rem;
+    text-align: left;
+}
+
+.cursor {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin-top: -30px;
+    margin-left: -30px;
+    z-index: 9999;
+    pointer-events: none;
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.cursor-arrow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    opacity: 0;
+}
+
+.cursor.active {
+    transform: scale(1);
+}
+
+.cursor.prev .cursor-arrow.prev,
+.cursor.next .cursor-arrow.next {
+    opacity: 1;
+}
+
+.card {
+    width: 300px;
+    height: 455px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 0 36px;
+    perspective: 2500px;
+    cursor: pointer;
+    border-radius: 30px;
+}
+
+.cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 9999;
+}
+
+/* pagina gachiakuta personagem rudo */
+.conatiner {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+
+
+}
+
+.conatiner .card {
+    position: relative;
+    width: 580px;
+    height: 350px;
+    margin: 50px;
+    display: flex;
+    transition: 0.5s;
+    justify-content: flex-start;
+    align-items: center;
+    cursor: pointer;
+
+
+}
+
+.conatiner .card img {
+    position: absolute;
+    bottom: 0;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 400px;
+    transition: .5s;
+
+
+}
+
+.conatiner .card:hover img {
+    left: 73%;
+    height: 500px;
+
+
+}
+
+.conatiner .card .content {
+    position: relative;
+    width: 40%;
+    left: 20%;
+    padding: 20px 20px 20px 20px;
+    visibility: hidden;
+    opacity: 0;
+    transition: .5s;
+    top: 20%;
+}
+
+.conatiner .card:hover .content {
+    left: 20px;
+    opacity: 1;
+    visibility: visible;
+
+}
+
+.conatiner .card .content h2 {
+    color: var(--red-500);
+    text-transform: uppercase;
+    font-size: 2.2em;
+    line-height: 1em;
+
+
+}
+
+.conatiner .card .content p {
+    color: var(--white-soft);
+}
+
+.conatiner {
+    position: relative;
+    border-bottom: 4px solid rgb(255, 255, 255);
+    background-image: url(https://a.storyblok.com/f/178900/1920x1080/4a192ff4d2/gachiakuta-copyright.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding-bottom: 190px;
+}
+
+
+/* pagina de gachiakuta enjin */
+.professor {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+
+
+}
+
+.professor .enjin {
+    position: relative;
+    width: 580px;
+    height: 350px;
+    margin: 50px;
+    display: flex;
+    transition: 0.5s;
+    justify-content: flex-start;
+    align-items: center;
+    cursor: pointer;
+}
+
+.professor .enjin img {
+    position: absolute;
+    bottom: 0;
+    top: 20%;
+    right: -2%;
+    transform: translateX(-30%);
+    height: 500px;
+    transition: .5s;
+}
+
+.professor .enjin:hover img {
+    right: 8%;
+    height: 670px;
+
+}
+
+.professor .enjin .totu {
+    position: relative;
+    width: 40%;
+    left: 55%;
+    padding: 20px 20px 20px 20px;
+    visibility: hidden;
+    opacity: 0;
+    transition: .5s;
+    top: 60%;
+
+}
+
+.professor .enjin:hover .totu {
+    right: 20px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.professor .enjin .totu h2 {
+    color: var(--yellow);
+    width: 4px;
+    text-transform: uppercase;
+    font-size: 2.6em;
+    line-height: 2em;
+
+
+}
+
+.professor .enjin .totu p {
+    color: white;
+}
+
+.professor {
+
+    background-image: url(https://helios-i.mashable.com/imagery/articles/00yoIviDSDi3aVSBSfwPzie/images-9.fill.size_2000x1125.v1752525551.jpg);
+    background-position: center;
+    background-size: cover;
+
+    border-bottom: 4px solid rgb(255, 249, 249);
+
+    padding-bottom: 17%;
+}
+
+/*==== capa do manga de gachiakuta ==== */
+/* rudo */
+.rudo {
+    width: 400px;
+    height: 455px;
+    position: relative;
+
+    justify-content: center;
+    align-items: center;
+    padding: 0 36px;
+    perspective: 2500px;
+    cursor: pointer;
+    border-radius: 30px;
+    left: 20%;
+    bottom: -19rem;
+
+}
+
+.cover-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wrapper {
+    transition: all 0.5s;
+    position: absolute;
+    width: 100%;
+    z-index: -1;
+    background-color: #000;
+    border-radius: 30px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+.wrapper img {
+    border-radius: 30px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+.rudo:hover .wrapper {
+    transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+    box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+}
+
+.wrapper::before,
+.wrapper::after {
+    content: "";
+    opacity: 0;
+    width: 100%;
+    height: 80px;
+    transition: all 0.5s;
+    border-radius: 30px;
+    position: absolute;
+    left: 0;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+
+}
+
+.wrapper::before {
+    top: 0;
+    height: 100%;
+    background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19, )97%);
+}
+
+.wrapper::after {
+    bottom: 0;
+    opacity: 1;
+    background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19)97%);
+}
+
+.rudo:hover .wrapper::before,
+.wrapper::after {
+    opacity: 1;
+}
+
+.rudo:hover .wrapper::after {
+    height: 120px;
+}
+
+.logo {
+    width: 100%;
+    transition: transform 0.5s;
+    position: absolute;
+top: 59%;
+}
+
+.rudo:hover .logo {
+    transform: translate3d(0%, -50px, 100px);
+}
+
+.rudo:hover .cover-image {
+    opacity: 0.3;
+}
+
+.character {
+    width: 100%;
+    opacity: 0;
+    transition: all 0.5s;
+    filter: drop-shadow(2px 2px 2px #000);
+    position: absolute;
+    z-index: -1;
+}
+
+.rudo:hover .character {
+    opacity: 1;
+    transform: translate3d(5%, -20%, 670px);
+}
+
+/* ====== enjin =======*/
+.enjin-capa {
+    width: 400px;
+    height: 455px;
+    position: relative;
+
+    justify-content: center;
+    align-items: center;
+    padding: 0 36px;
+    perspective: 2500px;
+    cursor: pointer;
+    border-radius: 30px;
+    left: 60%;
+    bottom: 9.6rem;
+
+}
+
+.cover-image-enjin {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wrapper {
+    transition: all 0.5s;
+    position: absolute;
+    width: 100%;
+    z-index: -1;
+    background-color: #000;
+    border-radius: 30px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(143, 3, 3, 0.22) 0px 10px 10px;
+}
+
+.wrapper img {
+    border-radius: 30px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(119, 7, 7, 0.22) 0px 10px 10px;
+}
+
+.enjin-capa:hover .wrapper {
+    transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+    box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+}
+
+.wrapper::before,
+.wrapper::after {
+    content: "";
+    opacity: 0;
+    width: 100%;
+    height: 80px;
+    transition: all 0.5s;
+    border-radius: 30px;
+    position: absolute;
+    left: 0;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+
+}
+
+.wrapper::before {
+    top: 0;
+    height: 100%;
+    background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19, )97%);
+}
+
+.wrapper::after {
+    bottom: 0;
+    opacity: 1;
+    background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19)97%);
+}
+
+.enjin:hover .wrapper::before,
+.wrapper::after {
+    opacity: 1;
+}
+
+.enjin-capa:hover .wrapper::after {
+    height: 120px;
+}
+
+.logo-capa-enjin {
+    width: 100%;
+    transition: transform 0.5s;
+    position: absolute;
+top: 55%;
+}
+
+.enjin-capa:hover .logo-capa-enjin {
+    transform: translate3d(0%, -50px, 100px);
+}
+
+.enjin-capa:hover .cover-image-enjin {
+    opacity: 0.3;
+}
+
+.character-enjin {
+    width: 100%;
+    opacity: 0;
+    transition: all 0.5s;
+    filter: drop-shadow(2px 2px 2px #000);
+    position: absolute;
+    left: 10px;
+    z-index: -1;
+}
+
+.enjin-capa:hover .character-enjin {
+    opacity: 1;
+    transform: translate3d(5%, -20%, 670px);
+}
+
+/* == PAGINA DE BERSERK */
+.guts {
+    width: 500px;
+    height: 555px;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    padding: 0 36px;
+    perspective: 2500px;
+    cursor: pointer;
+    border-radius: 40px;
+    left: 37%;
+    padding-bottom: 35%;
+    padding-top: 20%;
+
+}
+
+.cover-image-berserk {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wrapper {
+    transition: all 0.5s;
+    position: absolute;
+    width: 100%;
+    z-index: -1;
+    background-color: #000;
+    border-radius: 30px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+.wrapper img {
+    border-radius: 30px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+.guts:hover .wrapper {
+    transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+    box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+}
+
+.wrapper::before,
+.wrapper::after {
+    content: "";
+    opacity: 0;
+    width: 100%;
+    height: 80px;
+    transition: all 0.5s;
+    border-radius: 30px;
+    position: absolute;
+    left: 0;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+
+}
+
+.wrapper::before {
+    top: 0;
+    height: 100%;
+    background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19, )97%);
+}
+
+.wrapper::after {
+    bottom: 0;
+    opacity: 1;
+    background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19)97%);
+}
+
+.guts:hover .wrapper::before,
+.wrapper::after {
+    opacity: 1;
+}
+
+.guts:hover .wrapper::after {
+    height: 120px;
+}
+
+.logo-berserk {
+    width: 100%;
+    transition: transform 0.5s;
+    position: absolute;
+    top: 70%;
+    display: flex;
+
+}
+
+.guts:hover .logo-berserk {
+    transform: translate3d(0%, -50px, 100px);
+}
+
+.guts:hover .cover-image-berserk {
+    opacity: 0.3;
+}
+
+.character-berserk {
+    width: 100%;
+    opacity: 0;
+    transition: all 0.5s;
+    filter: drop-shadow(2px 2px 2px #000);
+    position: absolute;
+    left: 10px;
+    z-index: -1;
+}
+
+.guts:hover .character-berserk {
+    opacity: 1;
+    transform: translate3d(5%, -20%, 670px);
+}
+
+/* == THE BOYS PAGINA PRIMEIRO BILLY BRUTO E DPS CAPITAO PATRIA */
+
+/* Billy */
+.billy {
+    width: 400px;
+    height: 455px;
+    position: relative;
+
+    justify-content: center;
+    align-items: center;
+    padding: 0 36px;
+    perspective: 2500px;
+    cursor: pointer;
+    border-radius: 30px;
+    left: 20%;
+    bottom: -19rem;
+
+}
+
+.cover-image-billy {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wrapper {
+    transition: all 0.5s;
+    position: absolute;
+    width: 100%;
+    z-index: -1;
+    background-color: #000;
+    border-radius: 30px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+.wrapper img {
+    border-radius: 30px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+.billy:hover .wrapper {
+    transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+    box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+}
+
+.wrapper::before,
+.wrapper::after {
+    content: "";
+    opacity: 0;
+    width: 100%;
+    height: 80px;
+    transition: all 0.5s;
+    border-radius: 30px;
+    position: absolute;
+    left: 0;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+
+}
+
+.wrapper::before {
+    top: 0;
+    height: 100%;
+    background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19, )97%);
+}
+
+.wrapper::after {
+    bottom: 0;
+    opacity: 1;
+    background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19)97%);
+}
+
+.billy:hover .wrapper::before,
+.wrapper::after {
+    opacity: 1;
+}
+
+.billy:hover .wrapper::after {
+    height: 120px;
+}
+
+.logo-billy {
+    width: 100%;
+    transition: transform 0.5s;
+    position: absolute;
+    bottom: -90%;
+
+}
+
+.billy:hover .logo-billy {
+    transform: translate3d(0%, -50px, 100px);
+}
+
+.billy:hover .cover-image-billy {
+    opacity: 0.3;
+}
+
+.character-billy {
+    width: 100%;
+    opacity: 0;
+    transition: all 0.5s;
+    filter: drop-shadow(2px 2px 2px #000);
+    position: absolute;
+    z-index: -1;
+}
+
+.billy:hover .character-billy {
+    opacity: 1;
+    transform: translate3d(5%, -20%, 670px);
+}
+
+/* ====== the boys =======*/
+.capa-the-boys {
+    width: 400px;
+    height: 455px;
+    position: relative;
+
+    justify-content: center;
+    align-items: center;
+    padding: 0 36px;
+    perspective: 2500px;
+    cursor: pointer;
+    border-radius: 30px;
+    left: 56%;
+    bottom: 9.6rem;
+
+}
+
+.cover-image-theboys {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wrapper {
+    transition: all 0.5s;
+    position: absolute;
+    width: 100%;
+    z-index: -1;
+    background-color: #000;
+    border-radius: 30px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(143, 3, 3, 0.22) 0px 10px 10px;
+}
+
+.wrapper img {
+    border-radius: 30px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(119, 7, 7, 0.22) 0px 10px 10px;
+}
+
+.capa-the-boys:hover .wrapper {
+    transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+    box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+}
+
+.wrapper::before,
+.wrapper::after {
+    content: "";
+    opacity: 0;
+    width: 100%;
+    height: 80px;
+    transition: all 0.5s;
+    border-radius: 30px;
+    position: absolute;
+    left: 0;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+
+}
+
+.wrapper::before {
+    top: 0;
+    height: 100%;
+    background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19, )97%);
+}
+
+.wrapper::after {
+    bottom: 0;
+    opacity: 1;
+    background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19)97%);
+}
+
+.capa-the-boys:hover .wrapper::before,
+.wrapper::after {
+    opacity: 1;
+}
+
+.capa-theboys:hover .wrapper::after {
+    height: 120px;
+}
+
+.logo-capa-theboys {
+    width: 100%;
+    transition: transform 0.5s;
+    position: absolute;
+    bottom: -40%;
+
+}
+
+.capa-the-boys:hover .logo-capa-theboys {
+
+    transform: translate3d(0%, -50px, 100px);
+}
+
+.capa-the-boys:hover .cover-image-theboys {
+    opacity: 0.3;
+}
+
+.character-theboys {
+    width: 130%;
+    opacity: 0;
+    transition: all 0.5s;
+    filter: drop-shadow(2px 2px 2px #000);
+    position: absolute;
+    left: 10px;
+    z-index: -1;
+}
+
+.capa-the-boys:hover .character-theboys {
+    opacity: 1;
+    transform: translate3d(5%, -20%, 670px);
+}
+
+/*rodape*/
+.footer {
+    background-color: var(--red-800);
+    color: var(--gray-300);
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--white);
+    text-align: center;
+
+}
+
+.footer-name h1 {
+    color: #000000;
+
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0%;
+    padding: 1rem;
+
+
+}
+
+.footer p {
+    font-size: 0.9rem;
+    margin: 10;
+}
+
+.footer-contact a {
+    color: var(--gray-400);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-contact a:hover {
+    color: var(--red-500);
+}
+
+.footer-social a {
+    color: var(--gray-400);
+    font-size: 1.5rem;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: var(--red-600);
+}
+
+.back-to-top {
+    margin-top: 0.5rem;
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    text-decoration: none;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.back-to-top:hover {
+    color: var(--white);
+}
+
+/* ======== MEDIA ======== */
+
+
+/* Celulares (até 750px)  760px tablet*/
+@media (max-width: 750px)  {
+    .slide__logo {
+        display: none;
+    }
+
+    .slide__personagem {
+        display: none;
+    }
+
+    .slide__img {
+        border-bottom: 4px solid rgb(146, 7, 7);
+    }
+ #theme-button{
+     position: relative;
+        left: 2%;
+ }
+
+    .navbar {
+        opacity: 1 !important;
+        /* sempre visível no mobile */
+        position: fixed;
+      
+    }
+
+    .slide__logo {
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 50%;
+        display: none;
+    }
+
+    .slide__personagem {
+        right: 0;
+        bottom: 0;
+        max-width: 60%;
+    }
+
+/* pagina gachiakuta personagem rudo */
+
+    .conatiner {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-content: center;
+
+
+    }
+
+    .conatiner .card {
+        position: relative;
+        width: 580px;
+        height: 350px;
+        margin: 50px;
+        display: flex;
+        transition: 0.5s;
+        justify-content: flex-start;
+        align-items: center;
+        cursor: pointer;
+
+
+    }
+
+    .conatiner .card img {
+        position: absolute;
+        bottom: 0;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 400px;
+        transition: .5s;
+
+
+    }
+
+    .conatiner .card:hover img {
+        left: 73%;
+        height: 300px;
+
+
+    }
+
+    .conatiner .card .content {
+        position: relative;
+        width: 40%;
+        left: 20%;
+        padding: 20px 20px 20px 20px;
+        visibility: hidden;
+        opacity: 0;
+        transition: .5s;
+        top: 20%;
+    }
+
+    .conatiner .card:hover .content {
+        left: -100px;
+
+        justify-content: center;
+
+        opacity: 1;
+        visibility: visible;
+
+    }
+
+    .conatiner .card .content h2 {
+        color: var(--red-500);
+        text-transform: uppercase;
+        font-size: 3.2em;
+        line-height: 5em;
+        position: relative;
+        left: 30%;
+
+
+
+    }
+
+    .conatiner .card .content p {
+        color: var(--white-soft);
+        display: none;
+
+    }
+
+    .conatiner {
+        position: relative;
+        border-bottom: 4px solid rgb(255, 255, 255);
+        background-image: url(https://a.storyblok.com/f/178900/1920x1080/4a192ff4d2/gachiakuta-copyright.jpg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        padding-bottom: 190px;
+    }
+
+    /* enjin */
+    .professor {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-content: center;
+
+
+    }
+
+    .professor .enjin {
+        position: relative;
+        width: 580px;
+        height: 350px;
+        margin: 50px;
+        display: flex;
+        transition: 0.5s;
+        justify-content: flex-start;
+        align-items: center;
+        cursor: pointer;
+
+
+    }
+
+    .professor .enjin img {
+        position: absolute;
+        bottom: 0;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 400px;
+        transition: .5s;
+
+
+    }
+
+    .professor .enjin:hover img {
+        left: 73%;
+        height: 300px;
+
+
+    }
+
+    .professor .enjin .totu {
+        position: relative;
+        width: 40%;
+        left: 20%;
+        padding: 20px 20px 20px 20px;
+        visibility: hidden;
+        opacity: 0;
+        transition: .5s;
+        top: 20%;
+    }
+
+    .professor .enjin:hover .totu {
+        left: 8px;
+        justify-content: center;
+        opacity: 1;
+        visibility: visible;
+
+    }
+
+    .professor .enjin .totu h2 {
+        color: var(--yellow);
+        text-transform: uppercase;
+        font-size: 3.2em;
+        line-height: 3em;
+
+
+
+    }
+
+    .professor .enjin .totu p {
+        color: var(--white-soft);
+        display: none;
+
+    }
+ /* capa do manga de gachiakuta */
+    .rudo {
+        width: 300px;
+        height: 455px;
+        position: relative;
+
+        justify-content: center;
+        align-items: center;
+        padding: 0 36px;
+        perspective: 2500px;
+        cursor: pointer;
+        border-radius: 30px;
+        left: 17%;
+        bottom: -9rem;
+
+    }
+
+    .cover-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .wrapper {
+        transition: all 0.5s;
+        position: absolute;
+        width: 100%;
+        z-index: -1;
+        background-color: #000;
+        border-radius: 30px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+    }
+
+    .wrapper img {
+        border-radius: 30px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+    }
+
+    .rudo:hover .wrapper {
+        transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+        box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+        -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+        -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    }
+
+    .wrapper::before,
+    .wrapper::after {
+        content: "";
+        opacity: 0;
+        width: 100%;
+        height: 80px;
+        transition: all 0.5s;
+        border-radius: 30px;
+        position: absolute;
+        left: 0;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+
+    }
+
+    .wrapper::before {
+        top: 0;
+        height: 100%;
+        background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19, )97%);
+    }
+
+    .wrapper::after {
+        bottom: 0;
+        opacity: 1;
+        background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19)97%);
+    }
+
+    .rudo:hover .wrapper::before,
+    .wrapper::after {
+        opacity: 1;
+    }
+
+    .rudo:hover .wrapper::after {
+        height: 120px;
+    }
+
+    .logo {
+        width: 100%;
+        transition: transform 0.5s;
+        position: absolute;
+        bottom: -90px;
+
+    }
+
+    .rudo:hover .logo {
+        transform: translate3d(0%, -50px, 100px);
+    }
+
+    .rudo:hover .cover-image {
+        opacity: 0.3;
+    }
+
+    .character {
+        width: 100%;
+        opacity: 0;
+        transition: all 0.5s;
+        filter: drop-shadow(2px 2px 2px #000);
+        position: absolute;
+        z-index: -1;
+    }
+
+    .rudo:hover .character {
+        opacity: 1;
+        transform: translate3d(5%, -20%, 670px);
+    }
+
+ /* ====== enjin =======*/
+
+    .enjin-capa {
+        width: 300px;
+        height: 455px;
+        position: relative;
+
+        justify-content: center;
+        align-items: center;
+
+        perspective: 2500px;
+        cursor: pointer;
+        border-radius: 30px;
+        left: 17%;
+        bottom: -16rem;
+
+        padding-bottom: -50%;
+
+    }
+
+    .cover-image-enjin {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .wrapper {
+        transition: all 0.5s;
+        position: absolute;
+        width: 100%;
+        z-index: -1;
+        background-color: #000;
+        border-radius: 30px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(143, 3, 3, 0.22) 0px 10px 10px;
+    }
+
+    .wrapper img {
+        border-radius: 30px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(119, 7, 7, 0.22) 0px 10px 10px;
+    }
+
+    .enjin-capa:hover .wrapper {
+        transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+        box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+        -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+        -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    }
+
+    .wrapper::before,
+    .wrapper::after {
+        content: "";
+        opacity: 0;
+        width: 100%;
+        height: 80px;
+        transition: all 0.5s;
+        border-radius: 30px;
+        position: absolute;
+        left: 0;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+
+    }
+
+    .wrapper::before {
+        top: 0;
+        height: 100%;
+        background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19, )97%);
+    }
+
+    .wrapper::after {
+        bottom: 0;
+        opacity: 1;
+        background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19)97%);
+    }
+
+    .enjin:hover .wrapper::before,
+    .wrapper::after {
+        opacity: 1;
+    }
+
+    .enjin-capa:hover .wrapper::after {
+        height: 120px;
+    }
+
+    .logo-capa-enjin {
+        width: 100%;
+        transition: transform 0.5s;
+        position: absolute;
+        bottom: -90px;
+
+    }
+
+    .enjin-capa:hover .logo-capa-enjin {
+        transform: translate3d(0%, -50px, 100px);
+    }
+
+    .enjin-capa:hover .cover-image-enjin {
+        opacity: 0.3;
+    }
+
+    .character-enjin {
+        width: 100%;
+        opacity: 0;
+        transition: all 0.5s;
+        filter: drop-shadow(2px 2px 2px #000);
+        position: absolute;
+        left: 10px;
+        z-index: -1;
+    }
+
+    .enjin-capa:hover .character-enjin {
+        opacity: 1;
+        transform: translate3d(5%, -20%, 670px);
+    }
+
+    /* ====== guts =======*/
+    .guts {
+        width: 300px;
+        height: 455px;
+        position: relative;
+        justify-content: center;
+        align-items: center;
+        perspective: 2500px;
+        cursor: pointer;
+        border-radius: 30px;
+        left: 17%;
+        top: 100px;
+        padding-bottom: -60%;
+
+    }
+
+    .cover-image-berserk {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .wrapper {
+        transition: all 0.5s;
+        position: absolute;
+        width: 100%;
+        z-index: -1;
+        background-color: #000;
+        border-radius: 30px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(143, 3, 3, 0.22) 0px 10px 10px;
+    }
+
+    .wrapper img {
+        border-radius: 30px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(119, 7, 7, 0.22) 0px 10px 10px;
+    }
+
+    .guts:hover .wrapper {
+        transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+        box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+        -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+        -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    }
+
+    .wrapper::before,
+    .wrapper::after {
+        content: "";
+        opacity: 0;
+        width: 100%;
+        height: 80px;
+        transition: all 0.5s;
+        border-radius: 30px;
+        position: absolute;
+        left: 0;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+
+    }
+
+    .wrapper::before {
+        top: 0;
+        height: 100%;
+        background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19, )97%);
+    }
+
+    .wrapper::after {
+        bottom: 0;
+        opacity: 1;
+        background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19)97%);
+    }
+
+    .guts:hover .wrapper::before,
+    .wrapper::after {
+        opacity: 1;
+    }
+
+    .guts:hover .wrapper::after {
+        height: 120px;
+    }
+
+    .logo-berserk {
+        width: 100%;
+        transition: transform 0.5s;
+        position: absolute;
+        bottom: -150px;
+
+    }
+
+    .guts:hover .logo-berserk {
+        transform: translate3d(0%, -50px, 100px);
+    }
+
+    .guts:hover .cover-image-berserk {
+        opacity: 0.3;
+    }
+
+    .character-berserk {
+        width: 100%;
+        opacity: 0;
+        transition: all 0.5s;
+        filter: drop-shadow(2px 2px 2px #000);
+        position: absolute;
+        left: 10px;
+        z-index: -1;
+    }
+
+    .guts:hover .character-berserk {
+        opacity: 1;
+        transform: translate3d(5%, -20%, 670px);
+    }
+
+    /* ====== billy==== */
+    .billy {
+        width: 300px;
+        height: 455px;
+        position: relative;
+
+        justify-content: center;
+        align-items: center;
+        padding: 0 36px;
+        perspective: 2500px;
+        cursor: pointer;
+        border-radius: 30px;
+        left: 16%;
+        bottom: -5rem;
+
+    }
+
+    .cover-image-billy {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .wrapper {
+        transition: all 0.5s;
+        position: absolute;
+        width: 100%;
+        z-index: -1;
+        background-color: #000;
+        border-radius: 30px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+    }
+
+    .wrapper img {
+        border-radius: 30px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+    }
+
+    .billy:hover .wrapper {
+        transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+        box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+        -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+        -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    }
+
+    .wrapper::before,
+    .wrapper::after {
+        content: "";
+        opacity: 0;
+        width: 100%;
+        height: 80px;
+        transition: all 0.5s;
+        border-radius: 30px;
+        position: absolute;
+        left: 0;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+
+    }
+
+    .wrapper::before {
+        top: 0;
+        height: 100%;
+        background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19, )97%);
+    }
+
+    .wrapper::after {
+        bottom: 0;
+        opacity: 1;
+        background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19)97%);
+    }
+
+    .billy:hover .wrapper::before,
+    .wrapper::after {
+        opacity: 1;
+    }
+
+    .billy:hover .wrapper::after {
+        height: 120px;
+    }
+
+    .logo-billy {
+        width: 100%;
+        transition: transform 0.5s;
+        position: absolute;
+        bottom: -90px;
+
+    }
+
+    .billy:hover .logo-billy {
+        transform: translate3d(0%, -50px, 100px);
+    }
+
+    .billy:hover .cover-image-billy {
+        opacity: 0.3;
+    }
+
+    .character-billy {
+        width: 100%;
+        opacity: 0;
+        transition: all 0.5s;
+        filter: drop-shadow(2px 2px 2px #000);
+        position: absolute;
+        z-index: -1;
+    }
+
+    .billy:hover .character-billy {
+        opacity: 1;
+        transform: translate3d(5%, -20%, 670px);
+    }
+
+    /* ====== the boys =======*/
+    .capa-the-boys {
+        width: 300px;
+        height: 455px;
+        position: relative;
+
+        justify-content: center;
+        align-items: center;
+
+        perspective: 2500px;
+        cursor: pointer;
+        border-radius: 30px;
+        left: 15%;
+        bottom: -9rem;
+
+        padding-bottom: -50%;
+
+    }
+
+    .cover-image-theboys {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .wrapper {
+        transition: all 0.5s;
+        position: absolute;
+        width: 100%;
+        z-index: -1;
+        background-color: #000;
+        border-radius: 30px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(143, 3, 3, 0.22) 0px 10px 10px;
+    }
+
+    .wrapper img {
+        border-radius: 30px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(119, 7, 7, 0.22) 0px 10px 10px;
+    }
+
+    .capa-the-boys:hover .wrapper {
+        transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+        box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+        -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+        -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    }
+
+    .wrapper::before,
+    .wrapper::after {
+        content: "";
+        opacity: 0;
+        width: 100%;
+        height: 80px;
+        transition: all 0.5s;
+        border-radius: 30px;
+        position: absolute;
+        left: 0;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+
+    }
+
+    .wrapper::before {
+        top: 0;
+        height: 100%;
+        background-image: linear-gradient(to top, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19, )97%);
+    }
+
+    .wrapper::after {
+        bottom: 0;
+        opacity: 1;
+        background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5)68%, rgba(12, 13, 19)97%);
+    }
+
+    .capa-the-boys:hover .wrapper::before,
+    .wrapper::after {
+        opacity: 1;
+    }
+
+    .capa-the-boys:hover .wrapper::after {
+        height: 120px;
+    }
+
+    .logo-capa-theboys {
+        width: 100%;
+        transition: transform 0.5s;
+        position: absolute;
+        bottom: -90px;
+
+    }
+
+    .capa-the-boys:hover .logo-capa-theboys {
+        transform: translate3d(0%, -50px, 100px);
+    }
+
+    .capa-the-boys:hover .cover-image-theboys {
+        opacity: 0.3;
+    }
+
+    .character-theboys {
+        width: 90%;
+
+        opacity: 0;
+        transition: all 0.5s;
+        filter: drop-shadow(2px 2px 2px #000);
+        position: absolute;
+        left: 70px;
+        z-index: -1;
+    }
+
+    .capa-the-boys:hover .character-theboys {
+        opacity: 1;
+        transform: translate3d(5%, -20%, 670px);
+    }
+
+    /* ==== menu hamburguer =======*/
+    .hamburger {
+        display: block;
+        z-index: 1;
+    }
+
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 240px;
+        width: 200vw;
+        height: 90vh;
+        background: var(--black);
+        clip-path: circle(100px at 90% -15%);
+        transition: 1s ease-out;
+        text-align: center;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        gap: 0;
+         z-index: 5;
+        pointer-events: none;
+    }
+
+    .navbar a {
+        font-size: 26px;
+        position: relative;
+        left: 30px;
+        opacity: 0;
+    }
+
+    .navbar li:nth-child(1) a {
+        transition: 0.5s 0.2s;
+    }
+
+    .navbar li:nth-child(2) a {
+        transition: 0.5s 0.4s;
+    }
+
+    .navbar li:nth-child(3) a {
+        transition: 0.5s 0.6s;
+    }
+
+    /* Estilos ativos */
+
+    .nav.active .navbar {
+        clip-path: circle(1500px at 90% -15%);
+        pointer-events: all;
+    }
+
+    .nav.active .navbar a {
+        opacity: 1;
+    }
+
+    .nav.active .hamburger {
+        position: fixed;
+        top: 26px;
+        right: 19px;
+        z-index: 7;
+        border-top-color: transparent;
+    }
+
+    .nav.active .hamburger::before {
+        transform: rotate(135deg);
+    }
+
+    .nav.active .hamburger::after {
+        transform: rotate(-135deg);
+        top: -7px;
+    }
+}
+  /* ======== RODAPE ======== */
+
+  .footer {
+    padding: 1.5rem 1rem;  /* menos espaço nas laterais */
+    text-align: center;
+    position: relative;
+    top: 300px;
+  }
+
+  .footer-content {
+    flex-direction: column;  /* força coluna no mobile */
+    gap: 0.8rem;
+    align-items: center;
+  }
+
+  .footer p {
+    font-size: 0.75rem; /* menor para caber */
+  }
+
+  .footer-contact a,
+  .footer-social a {
+    font-size: 1rem; /* ajusta tamanho dos links */
+  }
+  
